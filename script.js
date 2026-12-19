@@ -13,12 +13,19 @@ function toggleMobileMenu() {
 
 function scrollToSection(sectionId) {
     setActiveSection(sectionId);
+
     const element = document.getElementById(sectionId);
-    if (element) {
-        element.scrollIntoView({
-            behavior: 'smooth'
-        });
-    }
+    const navbar = document.querySelector('.navbar');
+
+    if (!element) return;
+
+    const navbarHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+    const top = element.getBoundingClientRect().top + window.scrollY - navbarHeight - 12;
+
+    window.scrollTo({
+        top,
+        behavior: 'smooth'
+    });
 }
 
 function scrollToSectionMobile(sectionId) {
